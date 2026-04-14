@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kincskereső Randomizáló</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>A következő állomásod keresése...</h1>
+    <p id="status">Kérlek várj, sorsolunk!</p>
+
+    <script>
+        // Itt add meg az állomásaid linkjeit
+        const allomasok = [
+            "https://forms.gle/z2QrK3ZFWWwa9X4P8",
+            "https://forms.gle/qVXP5joAD8aETKVA7",
+            "https://forms.gle/r9AGN1ixsHniyvrF8",
+            "https://forms.gle/oq95ZV4Rcnh7vi2d7",
+            "https://forms.gle/F1C5EP7NVBxBakJa8",
+            "https://forms.gle/DLJEK2xErCyQKbux7",
+            "https://forms.gle/55G53XvsDnRLEBX76"
+        ];
+
+        // A végső cél linkje
+        const celAllomas = "https://forms.gle/mCwy49MU4Re5nuedA";
+
+        function sorsol() {
+            // Megnézzük, hány állomáson volt már a csapat (böngésző memóriája)
+            let voltMár = JSON.parse(localStorage.getItem('meglatogatott')) || [];
+            
+            // Ha már mindenhol voltak, küldjük őket a célba
+            if (voltMár.length >= allomasok.length) {
+                window.location.href = celAllomas;
+                return;
+            }
+
+            // Kiszűrjük azokat, ahol még NEM voltak
+            let maradek = allomasok.filter(a => !voltMár.includes(a));
+
+            // Véletlenszerűen választunk egyet a maradékból
+            let kovetkezo = maradek[Math.floor(Math.random() * maradek.length)];
+
+            // Elmentjük, hogy ezt már látták
+            voltMár.push(kovetkezo);
+            localStorage.setItem('meglatogatott', JSON.stringify(voltMár));
+
+            // Átirányítás 1.5 másodperc múlva (hogy lássák, történik valami)
+            setTimeout(() => {
+                window.location.href = kovetkezo;
+            }, 1500);
+        }
+
+        window.onload = sorsol;
+    </script>
+</body>
+</html>
